@@ -1,14 +1,14 @@
 # 1. BUAT FOLDER PENAMPUNG
-mkdir -p /usr/local/sbin/alpha-vps
+mkdir -p /usr/local/sbin/tukangtambalbann
 
 # 2. PINDAHKAN SCRIPT SELLER (JIKA SUDAH ADA) KE FOLDER BARU
 if [ -f /usr/local/sbin/mbot-seller ]; then
-    mv /usr/local/sbin/mbot-seller /usr/local/sbin/alpha-vps/mbot-seller
+    mv /usr/local/sbin/mbot-seller /usr/local/sbin/tukangtambalbann/mbot-seller
 fi
 
 # 3. BUAT/UPDATE SCRIPT MENU UTAMA (M-BOT) DI FOLDER BARU
 # (Script ini sudah saya update agar memanggil mbot-seller di lokasi baru)
-cat << 'EOF' > /usr/local/sbin/alpha-vps/m-bot
+cat << 'EOF' > /usr/local/sbin/tukangtambalbann/m-bot
 #!/bin/bash
 
 # =============================================
@@ -86,8 +86,8 @@ show_main_menu() {
     ssh_ws_proc=$(systemctl status ws | grep Active | awk '{print $3}' | sed 's/(//g' | sed 's/)//g')
     if [[ $ssh_ws_proc == "running" ]]; then status_ws="${GREEN}ON${NC}"; else status_ws="${RED}OFF${NC}"; fi
 
-    # --- STATUS BOT (Check 'alpha-store' service) ---
-    if systemctl is-active --quiet alpha-store; then 
+    # --- STATUS BOT (Check 'tukangtambalbann-store' service) ---
+    if systemctl is-active --quiet tukangtambalbann-store; then 
         status_bot="${GREEN}ON${NC}"
     else 
         status_bot="${RED}OFF${NC}"
@@ -95,7 +95,7 @@ show_main_menu() {
 
     # --- TAMPILAN PANEL ---
     echo -e "$GREEN╭═══════════════════════════════════════════════════╮${NC}"
-    echo -e "$GREEN│${NC} ${WH}           • ALPHA SCRIPT TELEGRAM PRO •         ${NC} $GREEN│${NC}"
+    echo -e "$GREEN│${NC} ${WH}           • tukangtambalbann SCRIPT TELEGRAM PRO •         ${NC} $GREEN│${NC}"
     echo -e "$GREEN╰═══════════════════════════════════════════════════╯${NC}"
     echo -e "$GREEN╭═══════════════════════════════════════════════════╮${NC}"
     echo -e "$GREEN│ ${WH}Client Name    : ${GREEN}${CLIENT_NAME:-User}${NC}"
@@ -151,7 +151,7 @@ while true; do
             echo -e "\n${YELLOW}Membuka Menu Bot Seller...${NC}"
             sleep 1
             # CALLING SCRIPT DI LOKASI BARU
-            /usr/local/sbin/alpha-vps/mbot-seller
+            /usr/local/sbin/tukangtambalbann/mbot-seller
             ;;
         x|X) echo -e "\n${RED}Keluar dari menu...${NC}" ; exit 0 ;;
         *) echo -e "\n${RED}Pilihan tidak valid!${NC}" ; sleep 1 ;;
@@ -160,18 +160,18 @@ done
 EOF
 
 # 4. MEMBERSIHKAN FORMAT & MEMBERI IZIN EKSEKUSI
-sed -i 's/\r$//' /usr/local/sbin/alpha-vps/m-bot
-sed -i 's/\r$//' /usr/local/sbin/alpha-vps/mbot-seller
-chmod +x /usr/local/sbin/alpha-vps/m-bot
-chmod +x /usr/local/sbin/alpha-vps/mbot-seller
+sed -i 's/\r$//' /usr/local/sbin/tukangtambalbann/m-bot
+sed -i 's/\r$//' /usr/local/sbin/tukangtambalbann/mbot-seller
+chmod +x /usr/local/sbin/tukangtambalbann/m-bot
+chmod +x /usr/local/sbin/tukangtambalbann/mbot-seller
 
 # 5. MEMBUAT SHORTCUT (ALIAS)
 # Agar bisa dipanggil dengan 'menu' atau 'mbot' atau 'mbot-seller' dari mana saja
-ln -sf /usr/local/sbin/alpha-vps/m-bot /usr/bin/menu
-ln -sf /usr/local/sbin/alpha-vps/m-bot /usr/bin/m-bot
-ln -sf /usr/local/sbin/alpha-vps/mbot-seller /usr/bin/mbot-seller
+ln -sf /usr/local/sbin/tukangtambalbann/m-bot /usr/bin/menu
+ln -sf /usr/local/sbin/tukangtambalbann/m-bot /usr/bin/m-bot
+ln -sf /usr/local/sbin/tukangtambalbann/mbot-seller /usr/bin/mbot-seller
 
 echo -e "\033[32m✅ Setup Folder Selesai!\033[0m"
-echo -e "Folder Script: \033[36m/usr/local/sbin/alpha-vps/\033[0m"
+echo -e "Folder Script: \033[36m/usr/local/sbin/tukangtambalbann/\033[0m"
 echo -e "Ketik \033[33mmenu\033[0m untuk membuka Menu Utama."
 echo -e "Ketik \033[33mmbot-seller\033[0m untuk membuka Menu Seller."

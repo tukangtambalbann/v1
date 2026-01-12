@@ -146,7 +146,7 @@ async def start_handler(event):
         buttons.append([Button.inline("➕ Topup Saldo (Admin)", data="admin_topup")])
 
     msg = f"""
-<b>🛍️ ALPHA STORE PANEL</b>
+<b>🛍️ TUKANGTAMBALLBAN STORE PANEL</b>
 ━━━━━━━━━━━━━━━━━━━
 👋 <b>Halo,</b> {sender.first_name}
 🆔 <b>ID:</b> <code>{uid}</code>
